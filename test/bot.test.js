@@ -106,9 +106,12 @@ test('kurs haqidagi savolni adminga yuborish mumkin; guruhda yozilish shaxsiy ch
   bot.botInfo = { id: 1, is_bot: true, first_name: 'Test', username: 'test_oquv_bot' };
   try {
     await bot.handleUpdate(textUpdate('Python kursiga chegirma bormi?'));
-    assert.match(JSON.stringify(tg.calls.at(-1).payload.reply_markup), /forward_question/);
-    await bot.handleUpdate(callbackUpdate('forward_question'));
-    assert.ok(tg.calls.some((c) => c.payload.chat_id === ADMIN && /chegirma/.test(c.payload.text)));
+    const firstButton = JSON.stringify(tg.calls.at(-1).payload.reply_markup).match(/fwd:\d+/)[0];
+    await bot.handleUpdate(textUpdate('Web dasturlash kursi bo\'lib to\'lash mumkinmi?'));
+    await bot.handleUpdate(callbackUpdate(firstButton));
+    const forwarded = tg.calls.filter((c) => c.payload.chat_id === ADMIN);
+    assert.equal(forwarded.length, 1);
+    assert.match(forwarded[0].payload.text, /chegirma/);
 
     const groupUpdate = callbackUpdate('enroll:python');
     groupUpdate.callback_query.message.chat = { id: -100, type: 'group' };

@@ -39,7 +39,8 @@ function createBot({ token, adminChatId, store, apiRoot }) {
   const bot = new Telegraf(token, apiRoot ? { telegram: { apiRoot } } : {});
   const states = new Map();
   const replyTargets = new Map();
-  const lastQuestions = new Map();
+  const pendingQuestions = new Map();
+  let questionSeq = 0;
   const isAdminChat = (ctx) => Boolean(adminChatId) && String(ctx.chat?.id) === String(adminChatId);
 
   async function notifyAdmin(html, replyToChatId) {
@@ -217,12 +218,12 @@ function createBot({ token, adminChatId, store, apiRoot }) {
     await ctx.editMessageText('📚 Kurslarimiz — batafsil ko\'rish uchun tanlang:', coursesKeyboard('course')).catch(() => {});
   });
 
-  bot.action('forward_question', async (ctx) => {
+  bot.action(/^fwd:(\d+)$/, async (ctx) => {
     await ctx.answerCbQuery();
-    const text = lastQuestions.get(ctx.from.id);
-    if (!text) return ctx.reply('Savolingizni qaytadan yozing:', cancelMenu);
-    lastQuestions.delete(ctx.from.id);
-    return forwardQuestion(ctx, text);
+    const pending = pendingQuestions.get(ctx.match[1]);
+    if (!pending || pending.userId !== ctx.from.id) return ctx.reply('Savolingizni qaytadan yozing:', cancelMenu);
+    pendingQuestions.delete(ctx.match[1]);
+    return forwardQuestion(ctx, pending.text);
   });
 
   bot.action(/^enroll:(\w+)$/, async (ctx) => {
@@ -288,11 +289,12 @@ function createBot({ token, adminChatId, store, apiRoot }) {
     const result = answer(text);
     if (result.matched) {
       if (!result.courseId) return ctx.reply(result.reply, mainMenu);
-      lastQuestions.set(ctx.from.id, text);
-      if (lastQuestions.size > MAX_REPLY_TARGETS) lastQuestions.delete(lastQuestions.keys().next().value);
+      const questionId = String(++questionSeq);
+      pendingQuestions.set(questionId, { userId: ctx.from.id, text });
+      if (pendingQuestions.size > MAX_REPLY_TARGETS) pendingQuestions.delete(pendingQuestions.keys().next().value);
       return ctx.reply(result.reply, Markup.inlineKeyboard([
         [Markup.button.callback('📝 Shu kursga yozilish', `enroll:${result.courseId}`)],
-        [Markup.button.callback('✉️ Savolimni adminga yuborish', 'forward_question')],
+        [Markup.button.callback('✉️ Savolimni adminga yuborish', `fwd:${questionId}`)],
       ]));
     }
     return forwardQuestion(ctx, text);
