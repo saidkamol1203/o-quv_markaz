@@ -92,8 +92,8 @@ function answer(message) {
   const text = normalize(message);
   if (!text) return { matched: false, intent: null, reply: FALLBACK };
 
-  const course = courses.find((c) => text.includes(c.name.toLowerCase()) || hasAny(text, c.keywords));
-  const intent = intents.find((i) => hasAny(text, i.words));
+  const course = courses.find((c) => text.includes(c.name.toLowerCase())) || courses.find((c) => hasAny(text, c.keywords));
+  const intent = intents.find((i) => i.id !== 'greeting' && hasAny(text, i.words)) || intents.find((i) => hasAny(text, i.words));
 
   if (course && (!intent || ['courses', 'price', 'teachers', 'greeting'].includes(intent.id))) {
     return { matched: true, intent: 'course', courseId: course.id, reply: courseDetails(course) };

@@ -1,6 +1,7 @@
 const { findCourse } = require('./content');
 
 const PHONE_RE = /^\+?998[\s-]?\(?\d{2}\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}$/;
+const MAX_MESSAGE = 2000;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function clean(value, max) {
@@ -35,16 +36,17 @@ function validateContact(body = {}) {
   const name = clean(body.name, 80);
   const email = clean(body.email, 120);
   const subject = clean(body.subject, 120);
-  const message = clean(body.message, 2000);
+  const message = clean(body.message, Infinity);
   const phone = normalizePhone(body.phone);
 
   if (name.length < 2) errors.name = 'Ismni kiriting';
   if (email && !EMAIL_RE.test(email)) errors.email = "Email noto'g'ri";
   if (!phone) errors.phone = "Telefon raqami noto'g'ri (+998 XX XXX XX XX)";
   if (message.length < 3) errors.message = 'Xabar matnini kiriting';
+  else if (message.length > MAX_MESSAGE) errors.message = `Xabar ${MAX_MESSAGE} belgidan oshmasin`;
 
   if (Object.keys(errors).length) return { errors };
   return { value: { name, email, phone, subject, message } };
 }
 
-module.exports = { validateEnrollment, validateContact, normalizePhone };
+module.exports = { validateEnrollment, validateContact, normalizePhone, MAX_MESSAGE };

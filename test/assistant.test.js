@@ -24,3 +24,12 @@ test('tushunmagan savolga fallback qaytaradi', () => {
   assert.equal(r.matched, false);
   assert.match(r.reply, /\+998/);
 });
+
+test('salomlashuv boshqa savolni yashirmaydi', () => {
+  assert.equal(answer('Salom, manzilingiz qayerda?').intent, 'address');
+  assert.equal(answer('Salom').intent, 'greeting');
+});
+
+test('kurs nomi kalit so\'zlardan ustun turadi', () => {
+  assert.equal(answer('Saytda Python Dasturlash kursi qancha?').courseId, 'python');
+});

@@ -8,9 +8,9 @@ const { formatEnrollment, formatContact } = require('./format');
 
 const SEND_FAILED = "Arizani yuborib bo'lmadi. Iltimos, keyinroq urinib ko'ring yoki qo'ng'iroq qiling: +998 90 123 45 67";
 
-function createApp({ store, notifyAdmin, getBotUsername = () => null }) {
+function createApp({ store, notifyAdmin, getBotUsername = () => null, trustProxy = false }) {
   const app = express();
-  app.set('trust proxy', 1);
+  app.set('trust proxy', trustProxy);
   app.disable('x-powered-by');
   app.use(express.json({ limit: '20kb' }));
 
@@ -33,7 +33,7 @@ function createApp({ store, notifyAdmin, getBotUsername = () => null }) {
 
   async function deliver(res, record, html) {
     try {
-      await notifyAdmin(html);
+      if (!(await notifyAdmin(html))) throw new Error('Telegram sozlanmagan (BOT_TOKEN/ADMIN_CHAT_ID)');
       res.status(201).json({ ok: true, id: record.id });
     } catch (err) {
       console.error('Telegramga yuborishda xatolik:', err.message);

@@ -93,8 +93,8 @@ function formatPrice(price) {
 }
 
 function findCourse(idOrName) {
-  if (!idOrName) return undefined;
-  const value = String(idOrName).trim().toLowerCase();
+  if (typeof idOrName !== 'string' || !idOrName) return undefined;
+  const value = idOrName.trim().toLowerCase();
   return courses.find((c) => c.id === value || c.name.toLowerCase() === value);
 }
 

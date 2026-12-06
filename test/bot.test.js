@@ -78,3 +78,38 @@ test('erkin savolga javob beradi, tushunmasa adminga yuboradi', async () => {
     tg.close();
   }
 });
+
+test('bot qayta ishga tushgandan keyin ham admin javobi egasiga boradi', async () => {
+  const tg = await startFakeTelegram();
+  const { bot } = createBot({ token: '123:TEST', adminChatId: ADMIN, store: memoryStore(), apiRoot: tg.url });
+  bot.botInfo = { id: 1, is_bot: true, first_name: 'Test', username: 'test_oquv_bot' };
+  const adminUser = { id: ADMIN, is_bot: false, first_name: 'Admin' };
+  try {
+    const text = `✉️ Yangi xabar\n💬 Xabar:\n🆔 Chat: 777\n🆔 Chat: ${USER.id}\n📍 Manba: 🤖 Telegram bot`;
+    await bot.handleUpdate(textUpdate('Javob', adminUser, ADMIN, { reply_to_message: { message_id: 5000, date: 0, chat: { id: ADMIN, type: 'private' }, text } }));
+    const copy = tg.calls.find((c) => c.method === 'copyMessage');
+    assert.ok(copy, 'javob yuborilmadi');
+    assert.equal(copy.payload.chat_id, String(USER.id));
+  } finally {
+    tg.close();
+  }
+});
+
+test('kurs haqidagi savolni adminga yuborish mumkin; guruhda yozilish shaxsiy chatga yo\'naltiriladi', async () => {
+  const tg = await startFakeTelegram();
+  const { bot } = createBot({ token: '123:TEST', adminChatId: ADMIN, store: memoryStore(), apiRoot: tg.url });
+  bot.botInfo = { id: 1, is_bot: true, first_name: 'Test', username: 'test_oquv_bot' };
+  try {
+    await bot.handleUpdate(textUpdate('Python kursiga chegirma bormi?'));
+    assert.match(JSON.stringify(tg.calls.at(-1).payload.reply_markup), /forward_question/);
+    await bot.handleUpdate(callbackUpdate('forward_question'));
+    assert.ok(tg.calls.some((c) => c.payload.chat_id === ADMIN && /chegirma/.test(c.payload.text)));
+
+    const groupUpdate = callbackUpdate('enroll:python');
+    groupUpdate.callback_query.message.chat = { id: -100, type: 'group' };
+    await bot.handleUpdate(groupUpdate);
+    assert.match(JSON.stringify(tg.calls.at(-1).payload.reply_markup), /t\.me\/test_oquv_bot\?start=enroll_python/);
+  } finally {
+    tg.close();
+  }
+});

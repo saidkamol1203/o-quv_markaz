@@ -25,7 +25,12 @@ async function notifyAdmin(html) {
   return telegram.notifyAdmin(html);
 }
 
-const app = createApp({ store, notifyAdmin, getBotUsername: () => botUsername });
+function trustProxySetting(value = process.env.TRUST_PROXY) {
+  if (value === undefined || value === '') return process.env.RENDER ? 1 : false;
+  return /^\d+$/.test(value) ? Number(value) : value;
+}
+
+const app = createApp({ store, notifyAdmin, getBotUsername: () => botUsername, trustProxy: trustProxySetting() });
 
 async function start() {
   if (telegram) {

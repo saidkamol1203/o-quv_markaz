@@ -2,7 +2,7 @@ const { Telegraf, Markup } = require('telegraf');
 const { center, courses, faq, findCourse, formatPrice } = require('./content');
 const { answer, courseDetails } = require('./assistant');
 const { formatEnrollment, formatContact, formatRecordShort, escapeHtml } = require('./format');
-const { normalizePhone } = require('./validate');
+const { normalizePhone, MAX_MESSAGE } = require('./validate');
 
 const MENU = {
   courses: '📚 Kurslar',
@@ -15,6 +15,7 @@ const MENU = {
 const CANCEL = '❌ Bekor qilish';
 const SHARE_PHONE = '📱 Raqamni yuborish';
 const MAX_REPLY_TARGETS = 500;
+const CHAT_ID_RE = /🆔 Chat: (-?\d+)/g;
 
 const mainMenu = Markup.keyboard([
   [MENU.courses, MENU.enroll],
@@ -33,6 +34,7 @@ function createBot({ token, adminChatId, store, apiRoot }) {
   const bot = new Telegraf(token, apiRoot ? { telegram: { apiRoot } } : {});
   const states = new Map();
   const replyTargets = new Map();
+  const lastQuestions = new Map();
   const isAdminChat = (ctx) => Boolean(adminChatId) && String(ctx.chat?.id) === String(adminChatId);
 
   async function notifyAdmin(html, replyToChatId) {
@@ -46,6 +48,10 @@ function createBot({ token, adminChatId, store, apiRoot }) {
   }
 
   async function startEnroll(ctx, course) {
+    if (ctx.chat.type !== 'private') {
+      const url = `https://t.me/${ctx.botInfo.username}?start=enroll_${course.id}`;
+      return ctx.reply(`📝 «${course.name}» kursiga yozilish uchun botga shaxsiy xabar yozing:`, Markup.inlineKeyboard([[Markup.button.url('📝 Yozilish', url)]]));
+    }
     states.set(ctx.from.id, { step: 'name', course: course.name });
     await ctx.reply(`📝 «${course.name}» kursiga yozilish.\n\nIsm va familiyangizni yozing:`, cancelMenu);
   }
@@ -61,12 +67,16 @@ function createBot({ token, adminChatId, store, apiRoot }) {
       username: ctx.from.username,
       chatId: ctx.chat.id,
     });
+    let delivered = false;
     try {
-      await notifyAdmin(formatEnrollment(record), ctx.chat.id);
+      delivered = await notifyAdmin(formatEnrollment(record), ctx.chat.id);
     } catch (err) {
       console.error('Adminga yuborib bo\'lmadi:', err.message);
     }
-    await ctx.reply(
+    if (!delivered) {
+      return ctx.reply(`Arizani hozir yuborib bo'lmadi. Iltimos, keyinroq urinib ko'ring yoki qo'ng'iroq qiling: ${center.phones[0]}`, mainMenu);
+    }
+    return ctx.reply(
       `✅ Arizangiz qabul qilindi!\n\n📚 Kurs: ${state.course}\n👤 ${state.name}\n📞 ${phone}\n\nTez orada siz bilan bog'lanamiz.`,
       mainMenu,
     );
@@ -202,6 +212,14 @@ function createBot({ token, adminChatId, store, apiRoot }) {
     await ctx.editMessageText('📚 Kurslarimiz — batafsil ko\'rish uchun tanlang:', coursesKeyboard('course')).catch(() => {});
   });
 
+  bot.action('forward_question', async (ctx) => {
+    await ctx.answerCbQuery();
+    const text = lastQuestions.get(ctx.from.id);
+    if (!text) return ctx.reply('Savolingizni qaytadan yozing:', cancelMenu);
+    lastQuestions.delete(ctx.from.id);
+    return forwardQuestion(ctx, text);
+  });
+
   bot.action(/^enroll:(\w+)$/, async (ctx) => {
     await ctx.answerCbQuery();
     const course = findCourse(ctx.match[1]);
@@ -221,7 +239,8 @@ function createBot({ token, adminChatId, store, apiRoot }) {
 
   bot.on('message', async (ctx, next) => {
     if (isAdminChat(ctx) && ctx.message.reply_to_message) {
-      const target = replyTargets.get(ctx.message.reply_to_message.message_id);
+      const original = ctx.message.reply_to_message;
+      const target = replyTargets.get(original.message_id) || [...(original.text || '').matchAll(CHAT_ID_RE)].pop()?.[1];
       if (!target) return ctx.reply('Bu xabar egasi topilmadi (bot qayta ishga tushgan bo\'lishi mumkin).');
       await ctx.telegram.sendMessage(target, `📩 ${center.name} javobi:`);
       await ctx.telegram.copyMessage(target, ctx.chat.id, ctx.message.message_id);
@@ -250,21 +269,28 @@ function createBot({ token, adminChatId, store, apiRoot }) {
       return finishEnroll(ctx, state, phone);
     }
 
+    if (text.length > MAX_MESSAGE) {
+      return ctx.reply(`Xabar juda uzun. Iltimos, ${MAX_MESSAGE} belgidan qisqaroq yozing.`);
+    }
+
     if (state?.step === 'ask') {
       states.delete(ctx.from.id);
-      return forwardQuestion(ctx, text.slice(0, 2000));
+      return forwardQuestion(ctx, text);
     }
 
     if (text.startsWith('/')) return ctx.reply('Noma\'lum buyruq. /help ni bosing.', mainMenu);
 
     const result = answer(text);
     if (result.matched) {
-      const extra = result.courseId
-        ? Markup.inlineKeyboard([[Markup.button.callback('📝 Shu kursga yozilish', `enroll:${result.courseId}`)]])
-        : mainMenu;
-      return ctx.reply(result.reply, extra);
+      if (!result.courseId) return ctx.reply(result.reply, mainMenu);
+      lastQuestions.set(ctx.from.id, text);
+      if (lastQuestions.size > MAX_REPLY_TARGETS) lastQuestions.delete(lastQuestions.keys().next().value);
+      return ctx.reply(result.reply, Markup.inlineKeyboard([
+        [Markup.button.callback('📝 Shu kursga yozilish', `enroll:${result.courseId}`)],
+        [Markup.button.callback('✉️ Savolimni adminga yuborish', 'forward_question')],
+      ]));
     }
-    return forwardQuestion(ctx, text.slice(0, 2000));
+    return forwardQuestion(ctx, text);
   });
 
   bot.catch((err, ctx) => {

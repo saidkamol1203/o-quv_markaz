@@ -57,3 +57,20 @@ test('chat, config va sayt sahifasi ishlaydi; maxfiy fayllar berilmaydi', async 
     assert.equal((await fetch(`${base}/.env`)).status, 404);
   });
 });
+
+test('Telegram sozlanmagan bo\'lsa muvaffaqiyat deb javob bermaydi', async () => {
+  await withServer(async () => false, async (base) => {
+    const res = await post(`${base}/api/enroll`, { course: 'python', name: 'Ali', surname: 'Valiyev', phone: '+998901234567' });
+    assert.equal(res.status, 502);
+  });
+});
+
+test('satr bo\'lmagan kurs va juda uzun xabar 400 qaytaradi', async () => {
+  await withServer(async () => true, async (base) => {
+    const bad = await post(`${base}/api/enroll`, { course: { toString: 1 }, name: 'Ali', surname: 'Valiyev', phone: '+998901234567' });
+    assert.equal(bad.status, 400);
+    const long = await post(`${base}/api/contact`, { name: 'Ali', phone: '+998901234567', message: 'a'.repeat(2001) });
+    assert.equal(long.status, 400);
+    assert.ok((await long.json()).errors.message);
+  });
+});
