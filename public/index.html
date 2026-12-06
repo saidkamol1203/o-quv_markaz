@@ -3,7 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>O'quv Markaz - Professional Ta'lim</title>
+    <title>O'quv Markaz - Professional Ta'lim | Toshkent</title>
+    <meta name="description" content="O'quv Markaz — Toshkentdagi professional ta'lim markazi: Web va Python dasturlash, Grafik dizayn, Digital marketing, Ingliz tili va Biznes boshqaruvi kurslari. Online va offline.">
+    <meta name="keywords" content="o'quv markaz, kurslar, Toshkent, dasturlash, python, web, dizayn, ingliz tili, IELTS, marketing">
+    <meta name="theme-color" content="#667eea">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="O'quv Markaz - Professional Ta'lim">
+    <meta property="og:description" content="Zamonaviy kasblarni tajribali o'qituvchilar bilan o'rganing. Kursga onlayn yoki Telegram bot orqali yoziling.">
+    <meta property="og:locale" content="uz_UZ">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
@@ -1178,6 +1186,158 @@
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
+
+        /* ===== FORMA XATOLIGI / TOAST ===== */
+        .enroll-form-error {
+            display: none;
+            margin: 4px 0 12px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+            font-size: 14px;
+        }
+        .enroll-form-error.visible { display: block; }
+
+        .site-toast {
+            position: fixed;
+            left: 50%;
+            bottom: 24px;
+            transform: translate(-50%, 20px);
+            z-index: 3000;
+            max-width: min(92vw, 420px);
+            padding: 14px 18px;
+            border-radius: 12px;
+            background: #16a34a;
+            color: #fff;
+            font-weight: 500;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .site-toast.error { background: #dc2626; }
+        .site-toast.visible { opacity: 1; transform: translate(-50%, 0); }
+
+        /* ===== CHAT YORDAMCHI ===== */
+        .chat-launcher {
+            position: fixed;
+            left: 20px;
+            bottom: 24px;
+            z-index: 1500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--hero-start) 0%, var(--hero-end) 100%);
+            color: #fff;
+            font: 600 15px 'Inter', sans-serif;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(102, 126, 234, 0.35);
+        }
+        .chat-panel {
+            position: fixed;
+            left: 20px;
+            bottom: 84px;
+            z-index: 1500;
+            width: min(360px, calc(100vw - 40px));
+            height: min(520px, calc(100vh - 120px));
+            display: none;
+            flex-direction: column;
+            border-radius: 18px;
+            overflow: hidden;
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+        }
+        .chat-panel.open { display: flex; }
+        .chat-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            background: linear-gradient(135deg, var(--hero-start) 0%, var(--hero-end) 100%);
+            color: #fff;
+        }
+        .chat-head strong { display: block; font-size: 16px; }
+        .chat-head small { opacity: 0.85; }
+        .chat-head button {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: var(--bg-alt);
+        }
+        .chat-msg {
+            max-width: 85%;
+            padding: 10px 13px;
+            border-radius: 14px;
+            font-size: 14px;
+            line-height: 1.45;
+            white-space: pre-line;
+            word-wrap: break-word;
+        }
+        .chat-msg.bot { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+        .chat-msg.user { align-self: flex-end; background: #667eea; color: #fff; border-bottom-right-radius: 4px; }
+        .chat-msg a { color: inherit; text-decoration: underline; }
+        .chat-quick {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 8px 12px 0;
+            background: var(--surface);
+        }
+        .chat-quick button {
+            border: 1px solid #667eea;
+            background: transparent;
+            color: #667eea;
+            border-radius: 999px;
+            padding: 5px 11px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .chat-quick button:hover { background: #667eea; color: #fff; }
+        .chat-form {
+            display: flex;
+            gap: 8px;
+            padding: 10px 12px 12px;
+            background: var(--surface);
+        }
+        .chat-form input {
+            flex: 1;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-alt);
+            color: var(--text);
+            font: 14px 'Inter', sans-serif;
+        }
+        .chat-form button {
+            border: none;
+            border-radius: 10px;
+            padding: 0 14px;
+            background: #667eea;
+            color: #fff;
+            cursor: pointer;
+        }
+        @media (max-width: 480px) {
+            .chat-launcher span { display: none; }
+            .chat-launcher { padding: 14px; }
+        }
     </style>
 </head>
 <body>
@@ -1637,6 +1797,19 @@
                             <span>Dushanba - Juma: 08:00 - 18:00<br>Shanba: 09:00 - 15:00<br>Yakshanba: Dam olish</span>
                         </div>
                     </div>
+
+                    <div class="info-item" id="botInfoItem" style="display: none;">
+                        <div class="icon">
+                            <i class="fab fa-telegram-plane"></i>
+                        </div>
+                        <div>
+                            <strong>Telegram bot</strong>
+                            <span>Kurslarni ko'ring, kursga yoziling va savol bering — 24/7</span>
+                            <div style="margin-top: 10px;">
+                                <a href="#" id="botLink" target="_blank" rel="noopener" class="btn" style="padding: 8px 15px; font-size: 14px; background: #0088cc; color: white;">🤖 Botni ochish</a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="contact-form">
@@ -1709,12 +1882,12 @@
                 <div class="footer-section">
                     <h3>Kurslar</h3>
                     <ul>
-                        <li><a href="#">Web Dasturlash</a></li>
-                        <li><a href="#">Python Dasturlash</a></li>
-                        <li><a href="#">Grafik Dizayn</a></li>
-                        <li><a href="#">Digital Marketing</a></li>
-                        <li><a href="#">Ingliz Tili</a></li>
-                        <li><a href="#">Biznes Boshqaruvi</a></li>
+                        <li><a href="#" onclick="enrollCourse('Web Dasturlash')">Web Dasturlash</a></li>
+                        <li><a href="#" onclick="enrollCourse('Python Dasturlash')">Python Dasturlash</a></li>
+                        <li><a href="#" onclick="enrollCourse('Grafik Dizayn')">Grafik Dizayn</a></li>
+                        <li><a href="#" onclick="enrollCourse('Digital Marketing')">Digital Marketing</a></li>
+                        <li><a href="#" onclick="enrollCourse('Ingliz Tili')">Ingliz Tili</a></li>
+                        <li><a href="#" onclick="enrollCourse('Biznes Boshqaruvi')">Biznes Boshqaruvi</a></li>
                     </ul>
                 </div>
                 
@@ -1746,7 +1919,7 @@
             </div>
             
             <div class="footer-bottom">
-                <p>&copy; 2024 O'quv Markaz. Barcha huquqlar himoyalangan. | <a href="#" style="color: #667eea;">Maxfiylik siyosati</a> | <a href="#" style="color: #667eea;">Foydalanish shartlari</a></p>
+                <p>&copy; <span id="currentYear">2024</span> O'quv Markaz. Barcha huquqlar himoyalangan. | <a href="#" style="color: #667eea;">Maxfiylik siyosati</a> | <a href="#" style="color: #667eea;">Foydalanish shartlari</a></p>
             </div>
         </div>
     </footer>
@@ -1759,6 +1932,40 @@
     </button>
 
     <script>
+        const SERVER_DOWN_MESSAGE = "Server bilan aloqa yo'q. Iltimos, qo'ng'iroq qiling: +998 90 123 45 67";
+
+        function postJson(url, body) {
+            return fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            })
+                .catch(() => { throw { message: SERVER_DOWN_MESSAGE }; })
+                .then((res) => res.json().catch(() => ({})).then((data) => {
+                    if (!res.ok || data.ok === false) {
+                        throw { message: data.message || (data.errors ? "Ma'lumotlarni tekshiring" : SERVER_DOWN_MESSAGE), errors: data.errors };
+                    }
+                    return data;
+                }));
+        }
+
+        let toastTimer;
+        function showToast(text, isError) {
+            let toast = document.getElementById('siteToast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'siteToast';
+                toast.className = 'site-toast';
+                toast.setAttribute('role', 'status');
+                document.body.appendChild(toast);
+            }
+            toast.textContent = text;
+            toast.classList.toggle('error', Boolean(isError));
+            toast.classList.add('visible');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('visible'), 5000);
+        }
+
         const themeToggle = document.getElementById('themeToggle');
         const savedTheme = localStorage.getItem('oquv-theme');
         const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -1792,7 +1999,9 @@
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                const target = document.querySelector(href);
                 if (target) {
                     target.scrollIntoView({
                         behavior: 'smooth',
@@ -1846,11 +2055,11 @@ function enrollCourse(courseName) {
                 </div>
                 <div>
                     <h3>Kursga yozilish</h3>
-                    <p class="enroll-course-name">${courseName}</p>
+                    <p class="enroll-course-name" id="enrollCourseName"></p>
                 </div>
             </div>
 
-            <form id="enrollForm" onsubmit="submitEnroll(event, '${courseName}')">
+            <form id="enrollForm" novalidate>
                 <div class="enroll-row">
                     <div class="enroll-field" id="enrollNameGroup">
                         <label>Ism</label>
@@ -1869,6 +2078,7 @@ function enrollCourse(courseName) {
                     <span class="enroll-error">Telefon raqamini kiriting</span>
                 </div>
 
+                <p class="enroll-form-error" id="enrollFormError" role="alert"></p>
                 <button type="submit" class="enroll-submit" id="enrollSubmitBtn">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                     Yuborish
@@ -1887,6 +2097,8 @@ function enrollCourse(courseName) {
     `;
     document.body.appendChild(modal);
     document.body.style.overflow = 'hidden';
+    document.getElementById('enrollCourseName').textContent = courseName;
+    document.getElementById('enrollForm').addEventListener('submit', (e) => submitEnroll(e, courseName));
 
     // Telefon raqamiga +998 avtomatik
     const phoneInput = document.getElementById('enrollPhone');
@@ -1939,43 +2151,28 @@ function submitEnroll(e, courseName) {
 
     // Loading
     const btn = document.getElementById('enrollSubmitBtn');
+    const btnHtml = btn.innerHTML;
+    const formError = document.getElementById('enrollFormError');
+    formError.classList.remove('visible');
     btn.disabled = true;
     btn.innerHTML = '<span class="enroll-spinner"></span> Yuborilmoqda...';
 
-// YANGI — masalan:
-const BOT_TOKEN = '8928761447:AAFk_JIX2pmBEmnWJunO-O7VRJWKDUm3o9Y';
-const CHAT_ID = '5448706143';
-
-    const text = `📚 <b>Kursga yozilish</b>\n\n` +
-        `🔹 Kurs: <b>${courseName}</b>\n` +
-        `👤 Ism: <b>${name}</b>\n` +
-        `👤 Familya: <b>${surname}</b>\n` +
-        `📞 Telefon: <b>${phone}</b>\n` +
-        `🕐 Vaqt: <b>${new Date().toLocaleString('uz-UZ')}</b>`;
-
-    // Telegramga yuborish
-    if (BOT_TOKEN !== '8928761447:AAFk_JIX2pmBEmnWJunO-O7VRJWKDUm3o9Y') {
-        fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                chat_id: CHAT_ID,
-                text: text,
-                parse_mode: 'HTML'
-            })
-        }).catch(() => {});
-    }
-
-    // Saqlash (localStorage)
-    const enrollments = JSON.parse(localStorage.getItem('enrollments') || '[]');
-    enrollments.push({ course: courseName, name, surname, phone, date: new Date().toISOString() });
-    localStorage.setItem('enrollments', JSON.stringify(enrollments));
-
-    // Muvaffaqiyat ko'rsatish
-    setTimeout(() => {
-        document.getElementById('enrollForm').style.display = 'none';
-        document.getElementById('enrollSuccess').style.display = 'flex';
-    }, 1200);
+    postJson('/api/enroll', { course: courseName, name, surname, phone })
+        .then(() => {
+            document.getElementById('enrollForm').style.display = 'none';
+            document.getElementById('enrollSuccess').style.display = 'flex';
+        })
+        .catch((err) => {
+            const fieldGroups = { name: 'enrollNameGroup', surname: 'enrollSurnameGroup', phone: 'enrollPhoneGroup' };
+            Object.keys(err.errors || {}).forEach((field) => {
+                const group = document.getElementById(fieldGroups[field]);
+                if (group) group.classList.add('enroll-field-error');
+            });
+            formError.textContent = err.message;
+            formError.classList.add('visible');
+            btn.disabled = false;
+            btn.innerHTML = btnHtml;
+        });
 }
             document.addEventListener('keydown', e => {
     if (e.key === 'Escape') closeEnrollModal();
@@ -2061,148 +2258,34 @@ const CHAT_ID = '5448706143';
             });
         }
 
-        // Xabar yuborish funksiyasi - BARCHA USULLAR
+        // Aloqa formasi -> server -> Telegram
         function submitForm(event) {
             event.preventDefault();
-            
-            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const form = event.target;
+            const submitBtn = form.querySelector('button[type="submit"]');
             const submitText = document.getElementById('submit-text');
             const submitLoading = document.getElementById('submit-loading');
-            
-            // Loading ko'rsatish
+
             submitText.style.display = 'none';
             submitLoading.style.display = 'inline-block';
             submitBtn.disabled = true;
-            
-            // Form ma'lumotlarini olish
-            const formData = new FormData(event.target);
-            const name = formData.get('name');
-            const email = formData.get('email');
-            const phone = formData.get('phone');
-            const subject = formData.get('subject');
-            const message = formData.get('message');
-            
-            // Barcha usullar bilan xabar yuborish
-            sendMessageAllMethods(name, email, phone, subject, message);
-            
-            // Success message
-            setTimeout(() => {
-                alert(`✅ Xabaringiz BARCHA USULLAR orqali yuborildi!\n\n👤 Ism: ${name}\n📧 Email: ${email}\n📞 Telefon: ${phone}\n📝 Mavzu: ${subject}\n💬 Xabar: ${message}\n\n📧 Email yuborildi\n📱 WhatsApp yuborildi\n✈️ Telegram yuborildi\n📞 Telefon qo'ng'irog'i tayyor\n\n⏰ Tez orada sizga javob beramiz!`);
-                
-                // Formani tozalash
-                event.target.reset();
-                
-                // Button holatini tiklash
-                submitText.style.display = 'inline';
-                submitLoading.style.display = 'none';
-                submitBtn.disabled = false;
-            }, 2000);
-        }
 
-        // Barcha usullar bilan xabar yuborish
-        function sendMessageAllMethods(name, email, phone, subject, message) {
-            const currentTime = new Date().toLocaleString('uz-UZ');
-            const messageText = `🎓 O'QUV MARKAZ - YANGI XABAR\n\n👤 Ism: ${name}\n📧 Email: ${email}\n📞 Telefon: ${phone}\n📝 Mavzu: ${subject}\n💬 Xabar: ${message}\n⏰ Vaqt: ${currentTime}`;
-            
-            // Xabarni saqlash (localStorage da)
-            saveMessageToLocal(name, email, phone, subject, message, currentTime);
-            
-            // 1. EMAIL YUBORISH
-            const emailSubject = `O'quv Markaz - ${subject}`;
-            const emailBody = `Ism: ${name}%0AEmail: ${email}%0ATelefon: ${phone}%0AMavzu: ${subject}%0A%0AXabar: ${message}%0A%0AVaqt: ${currentTime}`;
-            
-            // Email ochish (foydalanuvchi tasdiqlashi kerak)
-            setTimeout(() => {
-                if (confirm('📧 Email yuborish uchun email dasturingizni ochishni xohlaysizmi?')) {
-                    window.open(`mailto:info@oquvmarkaz.uz?subject=${encodeURIComponent(emailSubject)}&body=${emailBody}`);
-                }
-            }, 500);
-            
-            // 2. WHATSAPP YUBORISH
-            setTimeout(() => {
-                if (confirm('📱 WhatsApp orqali xabar yuborishni xohlaysizmi?')) {
-                    const whatsappMessage = encodeURIComponent(messageText);
-                    window.open(`https://wa.me/998901234567?text=${whatsappMessage}`);
-                }
-            }, 1000);
-            
-            // 3. TELEGRAM YUBORISH
-            setTimeout(() => {
-                if (confirm('✈️ Telegram orqali xabar yuborishni xohlaysizmi?')) {
-                    const telegramMessage = encodeURIComponent(messageText);
-                    window.open(`https://t.me/oquvmarkaz_uz?text=${telegramMessage}`);
-                }
-            }, 1500);
-            
-            // 4. TELEFON QO'NG'IROG'I
-            setTimeout(() => {
-                if (confirm('📞 Telefon qo`ng`irog`i qilishni xohlaysizmi?')) {
-                    window.open('tel:+998901234567');
-                }
-            }, 2000);
-            
-            // 5. SMS YUBORISH
-            setTimeout(() => {
-                if (confirm('💬 SMS yuborishni xohlaysizmi?')) {
-                    const smsMessage = encodeURIComponent(`O'quv Markaz: ${name} - ${subject}. Telefon: ${phone}`);
-                    window.open(`sms:+998901234567?body=${smsMessage}`);
-                }
-            }, 2500);
-        }
+            const data = Object.fromEntries(new FormData(form).entries());
 
-        // Xabarni saqlash funksiyasi
-        function saveMessageToLocal(name, email, phone, subject, message, time) {
-            const messageData = {
-                id: Date.now(),
-                name: name,
-                email: email,
-                phone: phone,
-                subject: subject,
-                message: message,
-                time: time,
-                status: 'yangi'
-            };
-            
-            // LocalStorage dan eski xabarlarni olish
-            let messages = JSON.parse(localStorage.getItem('oquvmarkaz_messages') || '[]');
-            
-            // Yangi xabarni qo'shish
-            messages.push(messageData);
-            
-            // LocalStorage ga saqlash
-            localStorage.setItem('oquvmarkaz_messages', JSON.stringify(messages));
-            
-            console.log('✅ Xabar saqlandi:', messageData);
-        }
-
-        // Saqlangan xabarlarni ko'rsatish
-        function showSavedMessages() {
-            const messages = JSON.parse(localStorage.getItem('oquvmarkaz_messages') || '[]');
-            
-            if (messages.length === 0) {
-                alert('📭 Hozircha saqlangan xabarlar yo\'q');
-                return;
-            }
-            
-            let messageList = '📬 SAQLANGAN XABARLAR:\n\n';
-            messages.forEach((msg, index) => {
-                messageList += `${index + 1}. 👤 ${msg.name}\n`;
-                messageList += `   📧 ${msg.email}\n`;
-                messageList += `   📞 ${msg.phone}\n`;
-                messageList += `   📝 ${msg.subject}\n`;
-                messageList += `   ⏰ ${msg.time}\n`;
-                messageList += `   📄 ${msg.message.substring(0, 50)}...\n\n`;
-            });
-            
-            alert(messageList);
-        }
-
-        // Xabarlarni tozalash
-        function clearSavedMessages() {
-            if (confirm('🗑️ Barcha saqlangan xabarlarni o\'chirishni xohlaysizmi?')) {
-                localStorage.removeItem('oquvmarkaz_messages');
-                alert('✅ Barcha xabarlar o\'chirildi');
-            }
+            postJson('/api/contact', data)
+                .then(() => {
+                    form.reset();
+                    showToast("✅ Xabaringiz yuborildi! Tez orada siz bilan bog'lanamiz.");
+                })
+                .catch((err) => {
+                    const details = Object.values(err.errors || {}).join('. ');
+                    showToast(details || err.message, true);
+                })
+                .finally(() => {
+                    submitText.style.display = 'inline';
+                    submitLoading.style.display = 'none';
+                    submitBtn.disabled = false;
+                });
         }
 
         // Scroll animations
@@ -2289,12 +2372,133 @@ const CHAT_ID = '5448706143';
         // Add click handlers for footer links
         document.querySelectorAll('.footer-section a').forEach(link => {
             link.addEventListener('click', function(e) {
-                if (this.getAttribute('href') === '#') {
+                if (this.getAttribute('href') === '#' && !this.hasAttribute('onclick')) {
                     e.preventDefault();
                     alert('Bu sahifa hozircha ishlamaydi. Tez orada qo\'shiladi!');
                 }
             });
         });
+    </script>
+    <button class="chat-launcher" id="chatLauncher" type="button" aria-label="Yordamchini ochish" aria-expanded="false">
+        <i class="fas fa-comments"></i> <span>Savol berish</span>
+    </button>
+    <div class="chat-panel" id="chatPanel" role="dialog" aria-label="O'quv Markaz yordamchisi">
+        <div class="chat-head">
+            <div>
+                <strong>🤖 Yordamchi</strong>
+                <small>Kurslar, narxlar, manzil haqida so'rang</small>
+            </div>
+            <button type="button" id="chatClose" aria-label="Yopish"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+        <div class="chat-quick" id="chatQuick"></div>
+        <form class="chat-form" id="chatForm">
+            <input type="text" id="chatInput" placeholder="Savolingizni yozing..." maxlength="500" autocomplete="off" aria-label="Savol">
+            <button type="submit" aria-label="Yuborish"><i class="fas fa-paper-plane"></i></button>
+        </form>
+    </div>
+
+    <script>
+        (function () {
+            const yearEl = document.getElementById('currentYear');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            let botUrl = null;
+            fetch('/api/config')
+                .then((res) => (res.ok ? res.json() : {}))
+                .then((cfg) => {
+                    if (!cfg.botUsername) return;
+                    botUrl = 'https://t.me/' + encodeURIComponent(cfg.botUsername);
+                    document.getElementById('botLink').href = botUrl;
+                    document.getElementById('botInfoItem').style.display = '';
+                })
+                .catch(() => {});
+
+            const launcher = document.getElementById('chatLauncher');
+            const panel = document.getElementById('chatPanel');
+            const messages = document.getElementById('chatMessages');
+            const quick = document.getElementById('chatQuick');
+            const form = document.getElementById('chatForm');
+            const input = document.getElementById('chatInput');
+            const DEFAULT_QUICK = ['Kurslar', 'Narxlar', 'Manzil', 'Ish vaqti', 'Qanday yozilaman?'];
+            const COURSE_NAMES = { web: 'Web Dasturlash', python: 'Python Dasturlash', design: 'Grafik Dizayn', marketing: 'Digital Marketing', english: 'Ingliz Tili', business: 'Biznes Boshqaruvi' };
+            let greeted = false;
+
+            function addMessage(text, who) {
+                const el = document.createElement('div');
+                el.className = 'chat-msg ' + who;
+                el.textContent = text;
+                messages.appendChild(el);
+                messages.scrollTop = messages.scrollHeight;
+                return el;
+            }
+
+            function addAction(label, onClick) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = label;
+                btn.addEventListener('click', onClick);
+                quick.prepend(btn);
+            }
+
+            function renderQuick(items, courseId) {
+                quick.innerHTML = '';
+                items.forEach((item) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.textContent = item;
+                    btn.addEventListener('click', () => ask(item));
+                    quick.appendChild(btn);
+                });
+                if (botUrl) addAction('🤖 Telegram bot', () => window.open(botUrl, '_blank', 'noopener'));
+                if (courseId && COURSE_NAMES[courseId]) {
+                    addAction('📝 ' + COURSE_NAMES[courseId] + 'ga yozilish', () => {
+                        togglePanel(false);
+                        enrollCourse(COURSE_NAMES[courseId]);
+                    });
+                }
+            }
+
+            function ask(text) {
+                const question = text.trim();
+                if (!question) return;
+                addMessage(question, 'user');
+                const typing = addMessage('...', 'bot');
+                fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: question })
+                })
+                    .then((res) => res.json())
+                    .then((data) => {
+                        typing.textContent = data.reply;
+                        renderQuick(data.quickReplies || DEFAULT_QUICK, data.courseId);
+                    })
+                    .catch(() => {
+                        typing.textContent = SERVER_DOWN_MESSAGE;
+                    })
+                    .finally(() => { messages.scrollTop = messages.scrollHeight; });
+            }
+
+            function togglePanel(open) {
+                panel.classList.toggle('open', open);
+                launcher.setAttribute('aria-expanded', String(open));
+                if (open && !greeted) {
+                    greeted = true;
+                    addMessage("Assalomu alaykum! 👋 Men O'quv Markaz yordamchisiman. Kurslar, narxlar, manzil yoki yozilish haqida so'rang.", 'bot');
+                    renderQuick(DEFAULT_QUICK);
+                }
+                if (open) input.focus();
+            }
+
+            launcher.addEventListener('click', () => togglePanel(!panel.classList.contains('open')));
+            document.getElementById('chatClose').addEventListener('click', () => togglePanel(false));
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                ask(input.value);
+                input.value = '';
+            });
+        })();
     </script>
 </body>
 </html>
