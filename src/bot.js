@@ -15,7 +15,6 @@ const MENU = {
 const CANCEL = '❌ Bekor qilish';
 const SHARE_PHONE = '📱 Raqamni yuborish';
 const MAX_REPLY_TARGETS = 500;
-const CHAT_ID_RE = /🆔 Chat: (-?\d+)/g;
 
 const mainMenu = Markup.keyboard([
   [MENU.courses, MENU.enroll],
@@ -28,6 +27,12 @@ const phoneMenu = Markup.keyboard([[Markup.button.contactRequest(SHARE_PHONE)], 
 
 function coursesKeyboard(prefix) {
   return Markup.inlineKeyboard(courses.map((c) => [Markup.button.callback(`${c.name} — ${formatPrice(c.price)}`, `${prefix}:${c.id}`)]));
+}
+
+function chatIdFromNotification(message) {
+  const entity = (message.entities || []).filter((e) => e.type === 'code').pop();
+  const value = entity && (message.text || '').substr(entity.offset, entity.length);
+  return /^-?\d+$/.test(value || '') ? value : undefined;
 }
 
 function createBot({ token, adminChatId, store, apiRoot }) {
@@ -240,7 +245,7 @@ function createBot({ token, adminChatId, store, apiRoot }) {
   bot.on('message', async (ctx, next) => {
     if (isAdminChat(ctx) && ctx.message.reply_to_message) {
       const original = ctx.message.reply_to_message;
-      const target = replyTargets.get(original.message_id) || [...(original.text || '').matchAll(CHAT_ID_RE)].pop()?.[1];
+      const target = replyTargets.get(original.message_id) || chatIdFromNotification(original);
       if (!target) return ctx.reply('Bu xabar egasi topilmadi (bot qayta ishga tushgan bo\'lishi mumkin).');
       await ctx.telegram.sendMessage(target, `📩 ${center.name} javobi:`);
       await ctx.telegram.copyMessage(target, ctx.chat.id, ctx.message.message_id);

@@ -22,7 +22,7 @@ function formatEnrollment(r) {
   if (r.surname) lines.push(`👤 Familiya: <b>${escapeHtml(r.surname)}</b>`);
   lines.push(`📞 Telefon: <b>${escapeHtml(r.phone)}</b>`);
   if (r.username) lines.push(`✈️ Telegram: @${escapeHtml(r.username)}`);
-  if (r.chatId) lines.push(`🆔 Chat: ${r.chatId}`);
+  if (r.chatId) lines.push(`🆔 Chat: <code>${Number(r.chatId)}</code>`);
   lines.push(`📍 Manba: ${SOURCE_LABELS[r.source] || escapeHtml(r.source)}`);
   lines.push(`🕐 Vaqt: ${formatTime(r.createdAt)}`);
   return lines.join('\n');
@@ -35,7 +35,7 @@ function formatContact(r) {
   if (r.username) lines.push(`✈️ Telegram: @${escapeHtml(r.username)}`);
   if (r.subject) lines.push(`📝 Mavzu: <b>${escapeHtml(r.subject)}</b>`);
   lines.push(`💬 Xabar:\n${escapeHtml(r.message)}`);
-  if (r.chatId) lines.push(`🆔 Chat: ${r.chatId}`);
+  if (r.chatId) lines.push(`🆔 Chat: <code>${Number(r.chatId)}</code>`);
   lines.push(`📍 Manba: ${SOURCE_LABELS[r.source] || escapeHtml(r.source)}`);
   lines.push(`🕐 Vaqt: ${formatTime(r.createdAt)}`);
   if (r.source === 'bot') lines.push('', "<i>Javob berish uchun shu xabarga reply qiling.</i>");

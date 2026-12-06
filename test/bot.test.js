@@ -86,10 +86,15 @@ test('bot qayta ishga tushgandan keyin ham admin javobi egasiga boradi', async (
   const adminUser = { id: ADMIN, is_bot: false, first_name: 'Admin' };
   try {
     const text = `✉️ Yangi xabar\n💬 Xabar:\n🆔 Chat: 777\n🆔 Chat: ${USER.id}\n📍 Manba: 🤖 Telegram bot`;
-    await bot.handleUpdate(textUpdate('Javob', adminUser, ADMIN, { reply_to_message: { message_id: 5000, date: 0, chat: { id: ADMIN, type: 'private' }, text } }));
+    const entities = [{ type: 'code', offset: text.lastIndexOf(String(USER.id)), length: String(USER.id).length }];
+    await bot.handleUpdate(textUpdate('Javob', adminUser, ADMIN, { reply_to_message: { message_id: 5000, date: 0, chat: { id: ADMIN, type: 'private' }, text, entities } }));
     const copy = tg.calls.find((c) => c.method === 'copyMessage');
     assert.ok(copy, 'javob yuborilmadi');
     assert.equal(copy.payload.chat_id, String(USER.id));
+
+    const before = tg.calls.filter((c) => c.method === 'copyMessage').length;
+    await bot.handleUpdate(textUpdate('Javob', adminUser, ADMIN, { reply_to_message: { message_id: 5001, date: 0, chat: { id: ADMIN, type: 'private' }, text: '💬 Xabar:\n🆔 Chat: 777' } }));
+    assert.equal(tg.calls.filter((c) => c.method === 'copyMessage').length, before, 'foydalanuvchi matnidagi ID ga javob yuborilmasligi kerak');
   } finally {
     tg.close();
   }
