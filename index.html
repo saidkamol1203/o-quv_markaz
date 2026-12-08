@@ -1825,12 +1825,11 @@
             });
         }
 
+        // Kursga yozilish funksiyasi
+        function enrollCourse(courseName) {
+            const existing = document.getElementById('enrollModal');
+            if (existing) existing.remove();
     
-// YANGI — shu bilan almashtiring
-function enrollCourse(courseName) {
-    const existing = document.getElementById('enrollModal');
-    if (existing) existing.remove();
-
     const modal = document.createElement('div');
     modal.id = 'enrollModal';
     modal.innerHTML = `
@@ -1942,34 +1941,34 @@ function submitEnroll(e, courseName) {
     btn.disabled = true;
     btn.innerHTML = '<span class="enroll-spinner"></span> Yuborilmoqda...';
 
-// YANGI — masalan:
-const BOT_TOKEN = '8928761447:AAFk_JIX2pmBEmnWJunO-O7VRJWKDUm3o9Y';
-const CHAT_ID = '5448706143';
+    const submittedAt = new Date().toLocaleString('uz-UZ');
 
-    const text = `📚 <b>Kursga yozilish</b>\n\n` +
-        `🔹 Kurs: <b>${courseName}</b>\n` +
-        `👤 Ism: <b>${name}</b>\n` +
-        `👤 Familya: <b>${surname}</b>\n` +
-        `📞 Telefon: <b>${phone}</b>\n` +
-        `🕐 Vaqt: <b>${new Date().toLocaleString('uz-UZ')}</b>`;
+    saveMessageToLocal(
+        `${name} ${surname}`,
+        '',
+        phone,
+        `${courseName} kursiga yozilish`,
+        `Kursga yozilish so'rovi`,
+        submittedAt
+    );
 
-    // Telegramga yuborish
-    if (BOT_TOKEN !== '8928761447:AAFk_JIX2pmBEmnWJunO-O7VRJWKDUm3o9Y') {
-        fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                chat_id: CHAT_ID,
-                text: text,
-                parse_mode: 'HTML'
-            })
-        }).catch(() => {});
-    }
-
-    // Saqlash (localStorage)
     const enrollments = JSON.parse(localStorage.getItem('enrollments') || '[]');
     enrollments.push({ course: courseName, name, surname, phone, date: new Date().toISOString() });
     localStorage.setItem('enrollments', JSON.stringify(enrollments));
+
+    fetch('/.netlify/functions/telegram', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            type: 'enrollment',
+            name: `${name} ${surname}`,
+            phone,
+            course: courseName
+        })
+    }).then(async response => {
+        const result = await readResponse(response);
+        if (!response.ok) throw new Error(result.message || 'Telegramga yuborilmadi');
+    }).catch(() => {});
 
     // Muvaffaqiyat ko'rsatish
     setTimeout(() => {
@@ -2083,71 +2082,34 @@ const CHAT_ID = '5448706143';
             const message = formData.get('message');
             
             // Barcha usullar bilan xabar yuborish
-            sendMessageAllMethods(name, email, phone, subject, message);
-            
-            // Success message
-            setTimeout(() => {
-                alert(`✅ Xabaringiz BARCHA USULLAR orqali yuborildi!\n\n👤 Ism: ${name}\n📧 Email: ${email}\n📞 Telefon: ${phone}\n📝 Mavzu: ${subject}\n💬 Xabar: ${message}\n\n📧 Email yuborildi\n📱 WhatsApp yuborildi\n✈️ Telegram yuborildi\n📞 Telefon qo'ng'irog'i tayyor\n\n⏰ Tez orada sizga javob beramiz!`);
-                
-                // Formani tozalash
-                event.target.reset();
-                
-                // Button holatini tiklash
-                submitText.style.display = 'inline';
-                submitLoading.style.display = 'none';
-                submitBtn.disabled = false;
-            }, 2000);
+            sendMessageAllMethods(name, email, phone, subject, message)
+                .then(() => {
+                    alert('✅ Xabaringiz yuborildi! Tez orada sizga javob beramiz.');
+                    event.target.reset();
+                })
+                .catch(error => {
+                    alert(`Xabar saqlandi, Telegramga yuborishda xatolik: ${error.message}`);
+                })
+                .finally(() => {
+                    submitText.style.display = 'inline';
+                    submitLoading.style.display = 'none';
+                    submitBtn.disabled = false;
+                });
         }
 
-        // Barcha usullar bilan xabar yuborish
-        function sendMessageAllMethods(name, email, phone, subject, message) {
+        // Telegram va admin panel bilan integratsiya
+        async function sendMessageAllMethods(name, email, phone, subject, message) {
             const currentTime = new Date().toLocaleString('uz-UZ');
-            const messageText = `🎓 O'QUV MARKAZ - YANGI XABAR\n\n👤 Ism: ${name}\n📧 Email: ${email}\n📞 Telefon: ${phone}\n📝 Mavzu: ${subject}\n💬 Xabar: ${message}\n⏰ Vaqt: ${currentTime}`;
-            
-            // Xabarni saqlash (localStorage da)
             saveMessageToLocal(name, email, phone, subject, message, currentTime);
-            
-            // 1. EMAIL YUBORISH
-            const emailSubject = `O'quv Markaz - ${subject}`;
-            const emailBody = `Ism: ${name}%0AEmail: ${email}%0ATelefon: ${phone}%0AMavzu: ${subject}%0A%0AXabar: ${message}%0A%0AVaqt: ${currentTime}`;
-            
-            // Email ochish (foydalanuvchi tasdiqlashi kerak)
-            setTimeout(() => {
-                if (confirm('📧 Email yuborish uchun email dasturingizni ochishni xohlaysizmi?')) {
-                    window.open(`mailto:info@oquvmarkaz.uz?subject=${encodeURIComponent(emailSubject)}&body=${emailBody}`);
-                }
-            }, 500);
-            
-            // 2. WHATSAPP YUBORISH
-            setTimeout(() => {
-                if (confirm('📱 WhatsApp orqali xabar yuborishni xohlaysizmi?')) {
-                    const whatsappMessage = encodeURIComponent(messageText);
-                    window.open(`https://wa.me/998901234567?text=${whatsappMessage}`);
-                }
-            }, 1000);
-            
-            // 3. TELEGRAM YUBORISH
-            setTimeout(() => {
-                if (confirm('✈️ Telegram orqali xabar yuborishni xohlaysizmi?')) {
-                    const telegramMessage = encodeURIComponent(messageText);
-                    window.open(`https://t.me/oquvmarkaz_uz?text=${telegramMessage}`);
-                }
-            }, 1500);
-            
-            // 4. TELEFON QO'NG'IROG'I
-            setTimeout(() => {
-                if (confirm('📞 Telefon qo`ng`irog`i qilishni xohlaysizmi?')) {
-                    window.open('tel:+998901234567');
-                }
-            }, 2000);
-            
-            // 5. SMS YUBORISH
-            setTimeout(() => {
-                if (confirm('💬 SMS yuborishni xohlaysizmi?')) {
-                    const smsMessage = encodeURIComponent(`O'quv Markaz: ${name} - ${subject}. Telefon: ${phone}`);
-                    window.open(`sms:+998901234567?body=${smsMessage}`);
-                }
-            }, 2500);
+
+            const response = await fetch('/.netlify/functions/telegram', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ type: 'contact', name, email, phone, subject, message })
+            });
+
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.message || 'Telegramga yuborilmadi');
         }
 
         // Xabarni saqlash funksiyasi
@@ -2253,6 +2215,7 @@ const CHAT_ID = '5448706143';
             if (window.scrollY > 100) {
                 header.style.background = isDark ? 'rgba(2, 6, 23, 0.95)' : 'rgba(255, 255, 255, 0.95)';
                 header.style.backdropFilter = 'blur(10px)';
+
                 if (backToTop) {
                     backToTop.style.display = 'block';
                 }
@@ -2295,6 +2258,16 @@ const CHAT_ID = '5448706143';
                 }
             });
         });
+
+        async function readResponse(response) {
+            const text = await response.text();
+            if (!text) return {};
+            try {
+                return JSON.parse(text);
+            } catch (_) {
+                throw new Error(`Server javobi JSON emas (HTTP ${response.status})`);
+            }
+        }
     </script>
 </body>
 </html>
