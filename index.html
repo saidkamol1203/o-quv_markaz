@@ -1222,32 +1222,7 @@
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
-    
-/* ===== KURS BATAFSIL MODALI ===== */
-.course-details-btn{display:inline-block;margin-left:8px;padding:13px 20px;border:1px solid #667eea;border-radius:50px;color:#667eea;text-decoration:none;font-weight:600;cursor:pointer;background:transparent}
-.course-details-btn:hover{background:#667eea;color:#fff}
-#courseDetailsModal{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:18px}
-#courseDetailsModal.is-open{display:flex}
-.course-details-backdrop{position:absolute;inset:0;background:rgba(2,6,23,.72);backdrop-filter:blur(5px)}
-.course-details-panel{position:relative;width:min(920px,100%);max-height:92vh;overflow:auto;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:22px;box-shadow:0 25px 80px rgba(0,0,0,.35)}
-.course-details-head{padding:25px 30px 18px;display:flex;justify-content:space-between;gap:16px;align-items:center;border-bottom:1px solid var(--border)}
-.course-details-head h2{font-size:1.7rem;color:var(--text-strong)}
-.course-details-close{width:40px;height:40px;border:1px solid var(--border);border-radius:12px;background:var(--surface-alt);color:var(--text);font-size:25px;cursor:pointer}
-.course-details-body{padding:26px 30px 32px}
-.course-details-video{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#0f172a;margin-bottom:22px}
-.course-details-summary{color:var(--text-muted);line-height:1.8;margin-bottom:20px}
-.course-details-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
-.course-details-fact{padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--surface-alt)}
-.course-details-fact small{display:block;color:var(--text-muted);margin-bottom:5px}
-.course-details-fact strong{color:var(--text-strong)}
-.course-details-body h3{margin:22px 0 10px;color:var(--text-strong)}
-.course-details-list{padding-left:22px;color:var(--text-muted);line-height:1.9}
-.course-details-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.course-details-actions .btn{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:0;cursor:pointer}
-.course-video-link{color:#667eea;font-weight:600;text-decoration:none}
-@media(max-width:600px){.course-details-head{padding:20px}.course-details-body{padding:18px}.course-details-facts{grid-template-columns:1fr}.course-details-head h2{font-size:1.3rem}.course-details-btn{margin:10px 0 0}}
-
-</style>
+    </style>
 </head>
 <body>
     <div class="scroll-progress" id="scrollProgress"></div>
@@ -1421,7 +1396,7 @@
                         <div class="course-level">O'rta</div>
                     </div>
                     <div class="price">2,500,000 so'm</div>
-                    <a href="#" class="btn" onclick="enrollCourse('Web Dasturlash')">Kursga yozilish</a><button type="button" class="course-details-btn" onclick="openCourseDetails(0)">Batafsil ko‘rish</button>
+                    <a href="#" class="btn" onclick="enrollCourse('Web Dasturlash')">Kursga yozilish</a>
                 </div>
                 
                 <div class="course-card fade-in-up">
@@ -1435,7 +1410,7 @@
                         <div class="course-level">Boshlang'ich</div>
                     </div>
                     <div class="price">2,200,000 so'm</div>
-                    <a href="#" class="btn" onclick="enrollCourse('Python Dasturlash')">Kursga yozilish</a><button type="button" class="course-details-btn" onclick="openCourseDetails(1)">Batafsil ko‘rish</button>
+                    <a href="#" class="btn" onclick="enrollCourse('Python Dasturlash')">Kursga yozilish</a>
                 </div>
                 
                 <div class="course-card fade-in-up">
@@ -1449,7 +1424,7 @@
                         <div class="course-level">Boshlang'ich</div>
                     </div>
                     <div class="price">1,800,000 so'm</div>
-                    <a href="#" class="btn" onclick="enrollCourse('Grafik Dizayn')">Kursga yozilish</a><button type="button" class="course-details-btn" onclick="openCourseDetails(2)">Batafsil ko‘rish</button>
+                    <a href="#" class="btn" onclick="enrollCourse('Grafik Dizayn')">Kursga yozilish</a>
                 </div>
                 
                 <div class="course-card fade-in-up">
@@ -1463,7 +1438,7 @@
                         <div class="course-level">O'rta</div>
                     </div>
                     <div class="price">2,000,000 so'm</div>
-                    <a href="#" class="btn" onclick="enrollCourse('Digital Marketing')">Kursga yozilish</a><button type="button" class="course-details-btn" onclick="openCourseDetails(3)">Batafsil ko‘rish</button>
+                    <a href="#" class="btn" onclick="enrollCourse('Digital Marketing')">Kursga yozilish</a>
                 </div>
                 
                 <div class="course-card fade-in-up">
@@ -1477,7 +1452,7 @@
                         <div class="course-level">Barcha</div>
                     </div>
                     <div class="price">1,500,000 so'm</div>
-                    <a href="#" class="btn" onclick="enrollCourse('Ingliz Tili')">Kursga yozilish</a><button type="button" class="course-details-btn" onclick="openCourseDetails(4)">Batafsil ko‘rish</button>
+                    <a href="#" class="btn" onclick="enrollCourse('Ingliz Tili')">Kursga yozilish</a>
                 </div>
                 
                 <div class="course-card fade-in-up">
@@ -1491,7 +1466,7 @@
                         <div class="course-level">Yuqori</div>
                     </div>
                     <div class="price">2,300,000 so'm</div>
-                    <a href="#" class="btn" onclick="enrollCourse('Biznes Boshqaruvi')">Kursga yozilish</a><button type="button" class="course-details-btn" onclick="openCourseDetails(5)">Batafsil ko‘rish</button>
+                    <a href="#" class="btn" onclick="enrollCourse('Biznes Boshqaruvi')">Kursga yozilish</a>
                 </div>
             </div>
         </div>
@@ -1893,44 +1868,6 @@
                 }
             });
         }
-
-
-        // Kurslar bo‘yicha batafsil ma’lumotlar
-        const courseDetailsData = [{"title":"Web Dasturlash","duration":"6 oy","level":"O‘rta","price":"2 500 000 so‘m","summary":"HTML, CSS, JavaScript va React yordamida zamonaviy, moslashuvchan veb-saytlar yaratish. Frontend va backend asoslari bilan to‘liq loyiha tayyorlash.","modules":["HTML5 va semantik sahifalar","CSS3, Flexbox, Grid va responsive dizayn","JavaScript: DOM, API va asinxron kod","React: komponentlar, hooks va routing","Backend va ma’lumotlar bazasi asoslari","Git, GitHub va loyihani internetga joylash"],"videoQuery":"web development full course HTML CSS JavaScript React"},{"title":"Python Dasturlash","duration":"5 oy","level":"Boshlang‘ich","price":"2 200 000 so‘m","summary":"Python tilini noldan o‘rganish, algoritmlar, avtomatlashtirish va amaliy dasturlar yaratish.","modules":["Python sintaksisi va ma’lumot turlari","Shart operatorlari va sikllar","Funksiyalar va modullar","OOP: class va obyektlar","Fayllar, API va kutubxonalar","Amaliy loyiha va portfolio"],"videoQuery":"Python programming full course beginner"},{"title":"Grafik Dizayn","duration":"4 oy","level":"Boshlang‘ich","price":"1 800 000 so‘m","summary":"Vizual kommunikatsiya, brending va raqamli dizayn uchun kerakli amaliy ko‘nikmalarni egallash.","modules":["Kompozitsiya, ranglar va tipografika","Adobe Photoshop asoslari","Adobe Illustrator va vektor grafika","Figma va UI/UX asoslari","Logo, banner va ijtimoiy tarmoq dizayni","Portfolio uchun yakuniy ishlar"],"videoQuery":"graphic design course Photoshop Illustrator Figma"},{"title":"Digital Marketing","duration":"3 oy","level":"O‘rta","price":"2 000 000 so‘m","summary":"Raqamli marketing kanallari orqali auditoriyani jalb qilish, reklama kampaniyalarini rejalash va natijalarni tahlil qilish.","modules":["Marketing strategiyasi va auditoriya tahlili","SMM va kontent rejalashtirish","Meta Ads reklama asoslari","Google Ads va SEO","Analitika va konversiya ko‘rsatkichlari","Amaliy marketing kampaniyasi"],"videoQuery":"digital marketing course SEO Google Ads social media"},{"title":"Ingliz Tili","duration":"6 oy","level":"Barcha darajalar","price":"1 500 000 so‘m","summary":"Kundalik muloqot, grammatika, tinglab tushunish va yozish ko‘nikmalarini bosqichma-bosqich rivojlantirish.","modules":["Darajani aniqlash va individual reja","Asosiy grammatika va lug‘at boyligi","Speaking: kundalik muloqot","Listening va talaffuz","Reading va Writing mashqlari","IELTS/TOEFL formatiga kirish"],"videoQuery":"English speaking listening grammar course beginners"},{"title":"Biznes Boshqaruvi","duration":"4 oy","level":"Yuqori","price":"2 300 000 so‘m","summary":"Biznes g‘oyani rejalashtirish, jamoa va loyihalarni boshqarish hamda moliyaviy qarorlar qabul qilish asoslari.","modules":["Biznes model va qiymat taklifi","Biznes-reja va bozor tahlili","Loyiha boshqaruvi va jamoa bilan ishlash","Marketing va mijozlar bilan munosabat","Budjet, xarajat va moliyaviy rejalash","Yakuniy biznes loyiha"],"videoQuery":"business management course entrepreneurship"}];
-        function openCourseDetails(index) {
-            const course = courseDetailsData[index];
-            if (!course) return;
-            const modal = document.getElementById('courseDetailsModal');
-            const content = document.getElementById('courseDetailsContent');
-            document.getElementById('courseDetailsTitle').textContent = course.title;
-            const searchUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(course.videoQuery);
-            content.innerHTML = `
-                <iframe class="course-details-video" src="https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(course.videoQuery)}" title="${escapeHtml(course.title)} bo‘yicha video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
-                <p class="course-details-summary">${escapeHtml(course.summary)}</p>
-                <div class="course-details-facts">
-                  <div class="course-details-fact"><small>Davomiyligi</small><strong>${escapeHtml(course.duration)}</strong></div>
-                  <div class="course-details-fact"><small>Daraja</small><strong>${escapeHtml(course.level)}</strong></div>
-                  <div class="course-details-fact"><small>Kurs narxi</small><strong>${escapeHtml(course.price)}</strong></div>
-                </div>
-                <h3>Kurs davomida o‘rganasiz</h3>
-                <ul class="course-details-list">${course.modules.map(item => '<li>' + escapeHtml(item) + '</li>').join('')}</ul>
-                <p style="margin-top:18px"><a class="course-video-link" href="${searchUrl}" target="_blank" rel="noopener">YouTube’da shu mavzudagi videolarni ko‘rish ↗</a></p>
-                <div class="course-details-actions"><button type="button" class="btn" onclick="closeCourseDetails(); enrollCourse('${course.title.replace(/'/g, "\\'")}')">Kursga yozilish</button><button type="button" class="course-details-btn" onclick="closeCourseDetails()">Yopish</button></div>
-            `;
-            modal.classList.add('is-open');
-            modal.setAttribute('aria-hidden','false');
-            document.body.style.overflow='hidden';
-        }
-        function closeCourseDetails() {
-            const modal=document.getElementById('courseDetailsModal');
-            if (!modal) return;
-            modal.classList.remove('is-open');
-            modal.setAttribute('aria-hidden','true');
-            document.body.style.overflow='';
-            const frame=modal.querySelector('iframe');
-            if(frame) frame.src='';
-        }
-        document.addEventListener('keydown', event => { if(event.key==='Escape') closeCourseDetails(); });
 
         // Kursga yozilish funksiyasi
         function escapeHtml(value) {
@@ -2393,15 +2330,5 @@
             }
         }
     </script>
-
-<!-- Kurs batafsil oynasi -->
-<div id="courseDetailsModal" aria-hidden="true">
- <div class="course-details-backdrop" onclick="closeCourseDetails()"></div>
- <section class="course-details-panel" role="dialog" aria-modal="true" aria-labelledby="courseDetailsTitle">
-  <header class="course-details-head"><h2 id="courseDetailsTitle">Kurs haqida</h2><button class="course-details-close" type="button" onclick="closeCourseDetails()" aria-label="Yopish">×</button></header>
-  <div class="course-details-body" id="courseDetailsContent"></div>
- </section>
-</div>
-
 </body>
 </html>
